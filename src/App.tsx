@@ -80,7 +80,7 @@ type JobFiltersProps = {
   onSortByChange: (value: SortBy) => void;
 }
 
-function SaveButton({saved, onClick}:SaveButtonProps) {
+export function SaveButton({saved, onClick}:SaveButtonProps) {
   return(
     <button className={ `px-2 py-1 mt-2 border-2 rounded-lg  ${saved ? "text-white bg-sky-500" : "text-slate-500 bg-gray-200 hover:bg-gray-400"}`} onClick={onClick}
     >
@@ -273,7 +273,7 @@ function JobsApp() {
   });
   const extraJobs = useJobsStore((state) => state.extraJobs);
 
-  if(isLoading) return <p>Загрузка...</p>;
+  if(isLoadinga) return <p>Загрузка...</p>;
   if(error) return <p>Ошибка загрузки</p>;
 
   const allJobs = [...(data ?? []), ...extraJobs];
