@@ -56,7 +56,7 @@ type SaveButtonProps = {
   onClick: () => void;
 }
 
-const useSavedStore = create<SavedStore>((set) => ({
+export const useSavedStore = create<SavedStore>((set) => ({
   savedIds: [],
   onToggleSave: (id) => 
     set((state) => ({
@@ -208,7 +208,7 @@ return (
 }
 
 
-const jobScheme = z.object({
+export const jobScheme = z.object({
   title: z.string().min(3, "Минимум 3 символа"),
   company: z.string().min(2, "Минимум 2 символа"),
   salary: z.number({error: "Введите число"}).min(1, "Оклад должен быть больше нуля"),
